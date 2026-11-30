@@ -10,7 +10,11 @@ import {
   YAxis,
 } from "recharts";
 
-import type { AnalyticsChartPoint } from "@/lib/admin/analytics";
+import {
+  formatCount,
+  formatGbpFromCents,
+  type AnalyticsChartPoint,
+} from "@/lib/admin/analytics";
 
 function formatDateTick(value: string): string {
   const date = new Date(`${value}T00:00:00`);
@@ -23,12 +27,14 @@ function formatDateTick(value: string): string {
 export function AnalyticsDailyChart({
   data,
   valueLabel,
-  formatValue,
+  format = "number",
 }: {
   data: AnalyticsChartPoint[];
   valueLabel: string;
-  formatValue?: (value: number) => string;
+  format?: "gbp" | "number";
 }) {
+  const formatValue = format === "gbp" ? formatGbpFromCents : formatCount;
+
   if (data.every((point) => point.value === 0)) {
     return <p className="text-sm text-zinc-500">Nothing in the last 30 days.</p>;
   }
@@ -47,16 +53,11 @@ export function AnalyticsDailyChart({
           <YAxis
             tick={{ fontSize: 12 }}
             width={56}
-            tickFormatter={(value) =>
-              formatValue ? formatValue(Number(value)) : String(value)
-            }
+            tickFormatter={(value) => formatValue(Number(value))}
           />
           <Tooltip
             labelFormatter={(value) => formatDateTick(String(value))}
-            formatter={(value) => [
-              formatValue ? formatValue(Number(value)) : String(value),
-              valueLabel,
-            ]}
+            formatter={(value) => [formatValue(Number(value)), valueLabel]}
           />
           <Bar dataKey="value" name={valueLabel} fill="#18181b" radius={[4, 4, 0, 0]} />
         </BarChart>

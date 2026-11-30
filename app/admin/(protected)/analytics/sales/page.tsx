@@ -108,11 +108,7 @@ export default async function SalesAnalyticsPage() {
       />
 
       <AdminSection title="Revenue, last 30 days" description="By London date">
-        <AnalyticsDailyChart
-          data={daily}
-          valueLabel="Revenue"
-          formatValue={formatGbpFromCents}
-        />
+        <AnalyticsDailyChart data={daily} valueLabel="Revenue" format="gbp" />
       </AdminSection>
 
       <AdminSection title="By product" description="Paid items only">

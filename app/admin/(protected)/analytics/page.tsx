@@ -115,11 +115,7 @@ export default async function ClaimsAnalyticsPage() {
         title="Claim cost, last 30 days"
         description="Menu value of completed claims, by London date."
       >
-        <AnalyticsDailyChart
-          data={daily}
-          valueLabel="Menu cost"
-          formatValue={formatGbpFromCents}
-        />
+        <AnalyticsDailyChart data={daily} valueLabel="Menu cost" format="gbp" />
       </AdminSection>
 
       <AdminSection title="By product" description="Highest menu cost first">
